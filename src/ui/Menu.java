@@ -23,9 +23,12 @@ public class Menu {
                         menuOption.registerBaby();
                         break;
                     case "2":
-                        menuOption.chooseBaby();
+                        Baby selectedBaby = menuOption.chooseBaby();
+                        if (selectedBaby != null) {
+                            babyMenu(selectedBaby);
+                        }
                         break;
-                    case "0":
+                    case "3":
                         return;
 
                     default:

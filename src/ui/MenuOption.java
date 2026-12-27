@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Scanner;
 
 public class MenuOption {
-    private Scanner scanner = new Scanner(System.in);
+    private Scanner scanner;
     private final MileStoneService mileStoneService = new MileStoneService();
     private final TasteService tasteService = new TasteService();
     private final List<Baby> babies = new ArrayList<>();
@@ -47,33 +47,34 @@ public class MenuOption {
     }
 
 
-    public void chooseBaby() {
+    public Baby chooseBaby() {
         System.out.println("--- Registered babies ---");
         if (babies.isEmpty()) {
             System.out.println("No babies registered");
-            return;
+            return null;
         }
+
         int number = 1;
         for (Baby baby : babies) {
             System.out.println(number + ". " + baby.getName() + ", " + baby.getAgeInMonths() + " months");
             number++;
-
-            System.out.print("Choose baby: ");
-            int choice;
-            try {
-                choice = Integer.parseInt(scanner.nextLine().trim());
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a number.");
-                return;
-            }
-            if (choice < 1 || choice > babies.size()) {
-                System.out.println("Invalid choice, try again");
-                return;
-            }
-
-            Baby selectedBaby = babies.get(choice - 1);
-            System.out.println("You chose " + selectedBaby.getName());
         }
+
+        System.out.print("Choose baby: ");
+        int choice;
+        try {
+            choice = Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a number.");
+            return null;
+        }
+
+        if (choice < 1 || choice > babies.size()) {
+            System.out.println("Invalid choice, try again");
+            return null;
+        }
+
+        return babies.get(choice - 1);
     }
 
     public void showAllMilestones() {
