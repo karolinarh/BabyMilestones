@@ -43,7 +43,11 @@ public class Baby {
     }
 
     public int getAgeInMonths() {
-        return (int) ChronoUnit.MONTHS.between(birthDate, LocalDate.now());
+        return getAgeInMonthsAt(LocalDate.now());
+    }
+
+    public int getAgeInMonthsAt(LocalDate date) {
+        return (int) ChronoUnit.MONTHS.between(birthDate, date);
     }
     }
 
