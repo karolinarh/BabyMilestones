@@ -33,6 +33,7 @@ public class MenuOption {
         }
         if (birthDate.isAfter(LocalDate.now())) {
             System.out.println("Invalid date.");
+            return;
         }
 
         Baby baby = new Baby(
@@ -43,7 +44,7 @@ public class MenuOption {
                 tasteService.createTastes()
         );
         babies.add(baby);
-        System.out.println(baby.getName() + " has been registered, " + baby.getAgeInMonths() + " months");
+        System.out.println(baby.getName() + ", " + baby.getAgeInMonths() + " months" + ", has been registered");
     }
 
 
@@ -77,7 +78,4 @@ public class MenuOption {
         return babies.get(choice - 1);
     }
 
-    public void showAllMilestones() {
-
-    }
 }
