@@ -42,15 +42,11 @@ public class Menu {
     private void babyMenu(Baby baby) {
         while (true) {
             System.out.println("--- " + baby.getName() + ", " + baby.getAgeInMonths() + " months ---");
-            System.out.println("1. Register completed milestone");
-            System.out.println("2. Register growth measurement");
-            System.out.println("3. Register tasted flavor");
-            System.out.println("4. Show completed milestones");
-            System.out.println("5. Show tasted flavors");
-            System.out.println("6. Show growth chart");
-            System.out.println("7. Add custom milestone");
-            System.out.println("8. Add custom flavor");
-            System.out.println("9. Back to main menu");
+            System.out.println("1. Milestones");
+            System.out.println("2. Growth measurement");
+            System.out.println("3. Tasted flavor");
+            System.out.println("4. Memories");
+            System.out.println("5. Back to main menu");
             System.out.print("Choose an option: ");
 
             String babyChoice = scanner.nextLine().toLowerCase().trim();
@@ -60,24 +56,18 @@ public class Menu {
                     milestoneMenu(baby);
                     break;
                 case "2":
+                    growthMenu(baby);
                     break;
                 case "3":
-
+                     flavourMenu(baby);
                     break;
                 case "4":
+                    memoryMenu(baby);
                     break;
                 case "5":
-                    break;
-                case "6":
-                    break;
-                case "7":
-                    break;
-                case "8":
-                    break;
-                case "9":
-                    return;
+                   return;
                 default:
-                    System.out.println("Invalid choice. Please enter a number between 1 and 9!");
+                    System.out.println("Invalid choice. Please enter a number between 1 and 5!");
                     break;
             }
         }
@@ -89,6 +79,7 @@ public class Menu {
             System.out.println("\n--- Milestones ---");
             System.out.println("1. Motor developmental milestones");
             System.out.println("2. Social milestones");
+            System.out.println("3. See list of completed milestones");
             System.out.println("3. Back");
             System.out.print("Choose an option: ");
 
@@ -100,6 +91,92 @@ public class Menu {
                     break;
                 case "2":
                     babyMenuHandler.registerCompletedMilestone(baby, baby.getSocialMilestones());
+                    break;
+
+                case "3":
+                    babyMenuHandler.showCompletedMilestones(baby);
+                    break;
+                case "4":
+                    return;
+                default:
+                    System.out.println("Invalid choice. Please enter a number between 1 and 4!");
+                    break;
+            }
+        }
+    }
+
+    private void growthMenu(Baby baby) {
+        while (true) {
+            System.out.println("\n--- Growth measures ---");
+            System.out.println("1. Register growth measurement");
+            System.out.println("2. See all registered measurements");
+            System.out.println("3. Back");
+            System.out.print("Choose an option: ");
+
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    babyMenuHandler.registerMeasurement(baby);
+                    break;
+                case "2":
+                    //lista
+                    break;
+                case "3":
+                    return;
+                default:
+                    System.out.println("Invalid choice. Please enter a number between 1 and 3!");
+                    break;
+            }
+        }
+
+    }
+
+    private void flavourMenu(Baby baby) {
+        while (true) {
+            System.out.println("\n--- Flavours ---");
+            System.out.println("1. Register tasted flavour");
+            System.out.println("2. See list of tasted flavours");
+            System.out.println("3. Add flavour");
+            System.out.println("4. Back");
+            System.out.print("Choose an option: ");
+
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    babyMenuHandler.registerTastedFlavour(baby);
+                    break;
+                case "2":
+                    babyMenuHandler.showTastedFlavours(baby);
+                    break;
+                case "3":
+                    break;
+                case "4":
+                    return;
+                default:
+                    System.out.println("Invalid choice. Please enter a number between 1 and 4!");
+                    break;
+            }
+        }
+    }
+
+    private void memoryMenu(Baby baby) {
+        while (true) {
+            System.out.println("\n--- Memories ---");
+            System.out.println("1. Add new memory");
+            System.out.println("2. See list of all memories");
+            System.out.println("3. Back");
+            System.out.print("Choose an option: ");
+
+            String choice = scanner.nextLine().trim();
+
+            switch (choice) {
+                case "1":
+                    babyMenuHandler.registerTastedFlavour(baby);
+                    break;
+                case "2":
+                    babyMenuHandler.showTastedFlavours(baby);
                     break;
                 case "3":
                     return;
