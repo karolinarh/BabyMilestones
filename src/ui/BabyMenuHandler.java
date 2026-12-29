@@ -1,7 +1,9 @@
 package ui;
 
 import models.Baby;
+import models.Measurement;
 import models.Milestones;
+import models.Taste;
 import service.MileStoneService;
 import service.TasteService;
 
@@ -61,6 +63,141 @@ public class BabyMenuHandler {
             Milestones milestone = milestones.get(i);
             String status = milestone.isDone() ? "[DONE]" : "[NOT DONE]";
             System.out.println((i + 1) + ". " + milestone.getMileStoneName() + " " + status);
+        }
+    }
+
+    public void registerMeasurement(Baby baby) {
+
+        System.out.print("Enter date of measurement (YYYY-MM-DD): ");
+        LocalDate date;
+        try {
+            date = LocalDate.parse(scanner.nextLine().trim());
+        } catch (DateTimeParseException e) {
+            System.out.println("Invalid date. Please use the format YYYY-MM-DD.");
+            return;
+        }
+        if (date.isBefore(baby.getBirthDate()) || date.isAfter(LocalDate.now())) {
+            System.out.println("Invalid date. Must be between birth date and today.");
+            return;
+        }
+        double weight;
+        double height;
+        double headCircumference;
+        try {
+            System.out.print("Weight (kg): ");
+            weight = Double.parseDouble(scanner.nextLine().trim());
+            System.out.print("Height (cm): ");
+            height = Double.parseDouble(scanner.nextLine().trim());
+            System.out.print("Head circumference (cm): ");
+            headCircumference = Double.parseDouble(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a number.");
+            return;
+        }
+        if (weight <= 0 || height <= 0 || headCircumference <= 0) {
+            System.out.println("Invalid input. Values must be greater than 0.");
+            return;
+        }
+
+        Measurement measurement = new Measurement(
+                date,
+                baby.getAgeInMonthsAt(date),
+                weight,
+                height,
+                headCircumference
+        );
+
+        baby.addMeasurement(measurement);
+        System.out.println("Measurement saved: " + measurement);
+    }
+
+    public void registerTastedFlavour(Baby baby) {
+        List<Taste> tasteExperience = baby.getTastes();
+        showFlavours(tasteExperience);
+
+        System.out.print("Choose a flavour: ");
+        int flavourChoice;
+        try {
+            flavourChoice = Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input. Please enter a number.");
+            return;
+        }
+        if (flavourChoice < 1 || flavourChoice > tasteExperience.size()) {
+            System.out.println("Invalid choice, try again");
+            return;
+        }
+        Taste selected = tasteExperience.get(flavourChoice - 1);
+
+        System.out.print("Date tasted (YYYY-MM-DD): ");
+        LocalDate date;
+        try {
+            date = LocalDate.parse(scanner.nextLine().trim());
+        } catch (DateTimeParseException e) {
+            System.out.println("Invalid date. Please use the format YYYY-MM-DD.");
+            return;
+        }
+        if (date.isBefore(baby.getBirthDate()) || date.isAfter(LocalDate.now())) {
+            System.out.println("Invalid date. Must be between birth date and today.");
+            return;
+        }
+
+        System.out.print("Reaction (example: liked it, made a face): ");
+        String reaction = scanner.nextLine().trim();
+
+        selected.markAsTasted(date, baby.getAgeInMonthsAt(date), reaction);
+        System.out.println(selected.getTaste() + " tasted at " + selected.getAgeInMonths()
+                + " months, reaction: " + selected.getReaction());
+    }
+
+    private void showFlavours(List<Taste> tasteExperience) {
+        for (int i = 0; i < tasteExperience.size(); i++) {
+            Taste taste = tasteExperience.get(i);
+            String status = taste.isTasted() ? "[DONE]" : "[NOT DONE]";
+            System.out.println((i + 1) + ". " + taste.getTaste() + " " + status);
+        }
+    }
+
+   public void showTastedFlavours(Baby baby) {
+        System.out.println("--- Tasted flavors ---");
+        boolean found = false;
+        for (Taste taste : baby.getTastes()) {
+            if (taste.isTasted()) {
+                System.out.printf("%-15s%-13s%-11s%s%n",
+                        taste.getTaste(),
+                        taste.getDate(),
+                        taste.getAgeInMonths() + " months",
+                        taste.getReaction());
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No flavors tasted yet");
+        }
+    }
+
+    public void showCompletedMilestones(Baby baby) {
+        printCompleted("Completed motor milestones", baby.getMotorMilestones());
+        printCompleted("Completed social milestones", baby.getSocialMilestones());
+    }
+
+    public void printCompleted(String title, List<Milestones> milestones) {
+        System.out.println("\n--- " + title + " ---");
+        boolean found = false;
+
+        for (Milestones milestone : milestones) {
+            if (milestone.isDone()) {
+                System.out.printf("%-35s%-13s%s%n",
+                        milestone.getMileStoneName(),
+                        milestone.getDate(),
+                        milestone.getAgeInMonths() + " months");
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No milestones completed yet");
         }
     }
 }
