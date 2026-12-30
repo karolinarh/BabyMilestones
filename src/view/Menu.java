@@ -1,6 +1,8 @@
-package ui;
+package view;
 
-import models.Baby;
+import controller.BabyMenuHandler;
+import controller.MainMenuOption;
+import model.Baby;
 import java.util.Scanner;
 
 public class Menu {

@@ -1,8 +1,6 @@
 package service;
 
-import enums.Category;
-import models.Milestones;
-import models.Taste;
+import model.Taste;
 
 import java.util.ArrayList;
 import java.util.List;

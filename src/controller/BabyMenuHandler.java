@@ -1,6 +1,6 @@
-package ui;
+package controller;
 
-import models.*;
+import model.*;
 import service.MilestoneService;
 import service.TasteService;
 

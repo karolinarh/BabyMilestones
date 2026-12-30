@@ -1,7 +1,7 @@
 package service;
 
-import enums.Category;
-import models.Milestones;
+import model.Category;
+import model.Milestones;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,6 +1,4 @@
-package models;
-
-import enums.Category;
+package model;
 
 import java.time.LocalDate;
 
