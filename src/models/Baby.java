@@ -2,6 +2,7 @@ package models;
 
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
 
 public class Baby {
@@ -10,6 +11,9 @@ public class Baby {
     private final List<Milestones> motorMilestones;
     private final List<Milestones> socialMilestones;
     private final List<Taste> tastes;
+    private final List<Measurement> measurements = new ArrayList<>();
+    private final List<Memories> memoriesList = new ArrayList<>();
+
 
     public Baby(String name, LocalDate birthDate,
                 List<Milestones> motorMilestones,
@@ -49,5 +53,21 @@ public class Baby {
     public int getAgeInMonthsAt(LocalDate date) {
         return (int) ChronoUnit.MONTHS.between(birthDate, date);
     }
+
+    public void addMeasurement(Measurement measurement) {
+        measurements.add(measurement);
+    }
+
+    public List<Measurement> getMeasurements() {
+        return measurements;
+    }
+
+    public List<Memories> getMemoriesList() {
+        return memoriesList;
+    }
+    public void addMemories(Memories memories) {
+        memoriesList.add(memories);
+    }
+
     }
 
