@@ -10,13 +10,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
-public class MenuOption {
+public class MainMenuOption {
     private Scanner scanner;
     private final MileStoneService mileStoneService = new MileStoneService();
     private final TasteService tasteService = new TasteService();
     private final List<Baby> babies = new ArrayList<>();
 
-    public MenuOption(Scanner scanner) {
+    public MainMenuOption(Scanner scanner) {
         this.scanner = scanner;
     }
 
