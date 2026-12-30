@@ -1,10 +1,7 @@
 package ui;
 
-import models.Baby;
-import models.Measurement;
-import models.Milestones;
-import models.Taste;
-import service.MileStoneService;
+import models.*;
+import service.MilestoneService;
 import service.TasteService;
 
 import java.time.LocalDate;
@@ -15,9 +12,10 @@ import java.util.Scanner;
 
 public class BabyMenuHandler {
     private Scanner scanner;
-    private final MileStoneService mileStoneService = new MileStoneService();
+    private final MilestoneService mileStoneService = new MilestoneService();
     private final TasteService tasteService = new TasteService();
     private final List<Baby> babies = new ArrayList<>();
+    private final List<String> flavours = new ArrayList<>(List.of("Banana", "Carrot", "Avocado"));
 
     public BabyMenuHandler(Scanner scanner) {
         this.scanner = scanner;
@@ -111,6 +109,22 @@ public class BabyMenuHandler {
         System.out.println("Measurement saved: " + measurement);
     }
 
+   public void showMeasurements(Baby baby) {
+        if (baby.getMeasurements().isEmpty()) {
+            System.out.println("No measurements registered yet.");
+            return;
+        }
+
+        System.out.println("\n--- Growth measurements: " + baby.getName() + " ---");
+        System.out.printf("%-10s %14s %13s %13s%n", "Date", "Age (months)", "Weight (kg)", "Height (cm)");
+        System.out.println("------------------------------------------------------");
+
+        for (Measurement m : baby.getMeasurements()) {
+            int age = baby.getAgeInMonthsAt(m.getDate());
+            System.out.printf("%-10s %14d %13.2f %13.1f%n", m.getDate(), age, m.getWeight(), m.getHeight());
+        }
+    }
+
     public void registerTastedFlavour(Baby baby) {
         List<Taste> tasteExperience = baby.getTastes();
         showFlavours(tasteExperience);
@@ -128,6 +142,11 @@ public class BabyMenuHandler {
             return;
         }
         Taste selected = tasteExperience.get(flavourChoice - 1);
+
+        if (selected.isTasted()) {
+            System.out.println(selected.getTaste() + " is already registered.");
+            return;
+        }
 
         System.out.print("Date tasted (YYYY-MM-DD): ");
         LocalDate date;
@@ -177,6 +196,26 @@ public class BabyMenuHandler {
         }
     }
 
+    public void addOwnFlavour(Baby baby) {
+        System.out.print("Enter flavour: ");
+        String name = scanner.nextLine().trim();
+
+        if (name.isEmpty()) {
+            System.out.println("Flavour cannot be empty.");
+            return;
+        }
+
+        for (Taste taste : baby.getTastes()) {
+            if (taste.getTaste().equalsIgnoreCase(name)) {
+                System.out.println(name + " is already in the list.");
+                return;
+            }
+        }
+
+        baby.getTastes().add(new Taste(name));
+        System.out.println(name + " added to the list!");
+    }
+
     public void showCompletedMilestones(Baby baby) {
         printCompleted("Completed motor milestones", baby.getMotorMilestones());
         printCompleted("Completed social milestones", baby.getSocialMilestones());
@@ -198,6 +237,45 @@ public class BabyMenuHandler {
 
         if (!found) {
             System.out.println("No milestones completed yet");
+        }
+
+    }
+    public void addNewMemory(Baby baby) {
+        System.out.print("Enter date of memory (YYYY-MM-DD): ");
+        LocalDate date;
+        try {
+            date = LocalDate.parse(scanner.nextLine().trim());
+        } catch (DateTimeParseException e) {
+            System.out.println("Invalid date. Please use the format YYYY-MM-DD.");
+            return;
+        }
+        if (date.isBefore(baby.getBirthDate()) || date.isAfter(LocalDate.now())) {
+            System.out.println("Invalid date. Must be between birth date and today.");
+            return;
+        }
+
+        System.out.print("Describe the memory: ");
+        String note = scanner.nextLine().trim();
+        if (note.isEmpty()) {
+            System.out.println("Memory cannot be empty.");
+            return;
+        }
+
+        baby.addMemories(new Memories(date, note));
+        System.out.println("New memory saved!");
+    }
+
+    public void showAllMemories(Baby baby) {
+        if (baby.getMemoriesList().isEmpty()) {
+            System.out.println("No memories saved yet");
+            return;
+        }
+
+        for (Memories memory : baby.getMemoriesList()) {
+            System.out.printf("%-13s%-11s%s%n",
+                    memory.getDate(),
+                    baby.getAgeInMonthsAt(memory.getDate()) + " months",
+                    memory.getNote());
         }
     }
 }
