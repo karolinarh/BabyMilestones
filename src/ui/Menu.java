@@ -5,7 +5,7 @@ import java.util.Scanner;
 
 public class Menu {
     private final Scanner scanner = new Scanner(System.in);
-    private final MenuOption menuOption = new MenuOption(scanner);
+    private final MainMenuOption menuOption = new MainMenuOption(scanner);
     private final BabyMenuHandler babyMenuHandler = new BabyMenuHandler(scanner);
 
 
@@ -120,7 +120,7 @@ public class Menu {
                     babyMenuHandler.registerMeasurement(baby);
                     break;
                 case "2":
-                    //lista
+                   babyMenuHandler.showMeasurements(baby);
                     break;
                 case "3":
                     return;
@@ -137,7 +137,7 @@ public class Menu {
             System.out.println("\n--- Flavours ---");
             System.out.println("1. Register tasted flavour");
             System.out.println("2. See list of tasted flavours");
-            System.out.println("3. Add flavour");
+            System.out.println("3. Add own flavour");
             System.out.println("4. Back");
             System.out.print("Choose an option: ");
 
@@ -151,6 +151,7 @@ public class Menu {
                     babyMenuHandler.showTastedFlavours(baby);
                     break;
                 case "3":
+                    babyMenuHandler.addOwnFlavour(baby);
                     break;
                 case "4":
                     return;
@@ -173,10 +174,10 @@ public class Menu {
 
             switch (choice) {
                 case "1":
-                    babyMenuHandler.registerTastedFlavour(baby);
+                    babyMenuHandler.addNewMemory(baby);
                     break;
                 case "2":
-                    babyMenuHandler.showTastedFlavours(baby);
+                    babyMenuHandler.showAllMemories(baby);
                     break;
                 case "3":
                     return;
