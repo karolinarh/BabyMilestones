@@ -3,6 +3,7 @@ package service;
 import enums.Category;
 import models.Milestones;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,22 +15,23 @@ public class MileStoneService {
     public List<Milestones> createSocialMilestones() {
         List<Milestones> socialMilestones = new ArrayList<>();
 
-        socialMilestones.add(new Milestones("Första Leendet", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Reagerar på ljud", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Tittar på ansikten", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Följer saker med blicken", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Jollrar med vokalljud", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Skrattar", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Säger stavelser som ba-ba, ma-ma", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Reagerar på sitt namn", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Letar efter gömda saker", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Vinkar hej/hejdå", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Förstår ordet nej", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Säger första ordet", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Pekar på det den vill ha", Category.SOCIAL));
-        socialMilestones.add(new Milestones("Klappa händerna", Category.SOCIAL));
-        return socialMilestones;
-    }
+
+    socialMilestones.add(new Milestones("First smile", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Reacts to sounds", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Looks at faces", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Follows things with their eyes", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Coos with vowel sounds", Category.SOCIAL));
+    socialMilestones.add(new Milestones("First laugh", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Says syllables like ba-ba, ma-ma", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Responds to their name", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Looks for hidden objects", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Waves hello/goodbye", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Understands the word no", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Says first word", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Points at what they want", Category.SOCIAL));
+    socialMilestones.add(new Milestones("Claps hands", Category.SOCIAL));
+    return socialMilestones;
+}
 
     public List<Milestones> createMotorMilestones() {
             List<Milestones> motorMilestones = new ArrayList<>();
@@ -61,5 +63,6 @@ public class MileStoneService {
 
             return motorMilestones;
         }
-    }
+
+}
 
