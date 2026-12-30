@@ -1,7 +1,7 @@
 package ui;
 
 import models.Baby;
-import service.MileStoneService;
+import service.MilestoneService;
 import service.TasteService;
 
 import java.time.LocalDate;
@@ -12,7 +12,7 @@ import java.util.Scanner;
 
 public class MainMenuOption {
     private Scanner scanner;
-    private final MileStoneService mileStoneService = new MileStoneService();
+    private final MilestoneService mileStoneService = new MilestoneService();
     private final TasteService tasteService = new TasteService();
     private final List<Baby> babies = new ArrayList<>();
 

@@ -1,7 +1,5 @@
 package models;
 
-import enums.Category;
-
 import java.time.LocalDate;
 
 public class Taste {
@@ -62,4 +60,5 @@ public class Taste {
     public void setReaction(String reaction) {
         this.reaction = reaction;
     }
+
 }
