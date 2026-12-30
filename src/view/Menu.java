@@ -13,7 +13,7 @@ public class Menu {
 
     public void mainMenu() {
         while (true) {
-            System.out.println("\n--- XXX ---");
+            System.out.println("\n--- Baby++ ---");
             System.out.println("1. Register child");
             System.out.println("2. Select child");
             System.out.println("3. Exit");

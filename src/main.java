@@ -18,6 +18,8 @@ public class main {
 
 // Refactoring
 // TODO: Rename classes (Memories -> Memory, Milestones -> Milestone)
+// TODO: Split long methods in BabyMenuHandler into smaller ones
+// TODO: Create BabyView class and move print methods there
 
 // Features
 // TODO: Save data to file
